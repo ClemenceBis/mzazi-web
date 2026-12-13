@@ -1,0 +1,12 @@
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Application React mono-page : toutes les routes doivent renvoyer index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

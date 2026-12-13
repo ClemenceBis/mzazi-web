@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — nuances de rose, pensée pour un univers maternel chaleureux */
+  --color-blush-50: #fff7f9;
+  --color-blush-100: #ffe9f0;
+  --color-blush-200: #ffd3e0;
+  --color-rose-50: #fff7f9;
+  --color-rose-100: #ffe9f0;
+  --color-rose-200: #ffd3e0;
+  --color-rose-300: #ff9ab2;
+  --color-rose-400: #f2688c;
+  --color-rose-500: #dc3f69;
+  --color-rose-600: #bd2d55;
+  --color-rose-700: #a82148;
+  --color-wine-700: #5c2a3a;
+  --color-wine-900: #331821;
+
+  /* Couleurs fonctionnelles */
+  --color-success: #177a52;
+  --color-warning: #b45309;
+  --color-danger: #c4264f;
+
+  /* Surfaces et lignes */
+  --color-surface: #ffffff;
+  --color-line: #f6dce5;
+
+  /* Typographie */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  /* Ombres et rayons */
+  --shadow-card: 0 1px 2px rgba(51, 24, 33, 0.04), 0 10px 30px -18px rgba(51, 24, 33, 0.28);
+  --shadow-raised: 0 18px 45px -22px rgba(51, 24, 33, 0.45);
+  --radius-card: 1.25rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-blush-50);
+  color: var(--color-wine-700);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rose-500);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-blush-200);
+  color: var(--color-wine-900);
+}
+
+/* Barre de défilement discrète, cohérente avec l'identité visuelle */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-blush-200);
+  border: 3px solid var(--color-blush-50);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-rose-300);
+}
+
+/* Composants utilitaires partagés */
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.875rem;
+  color: var(--color-wine-900);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field:focus {
+  border-color: var(--color-rose-400);
+  box-shadow: 0 0 0 3px rgba(220, 63, 105, 0.12);
+}
+
+.field::placeholder {
+  color: rgba(92, 42, 58, 0.4);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-rose-500);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #fff;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-rose-600);
+  box-shadow: 0 10px 22px -12px rgba(189, 45, 85, 0.9);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-wine-700);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-soft:hover {
+  border-color: var(--color-rose-300);
+  background: var(--color-blush-50);
+  color: var(--color-rose-600);
+}
+
+.section-kicker {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-rose-500);
+}
+
+.table-head {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(92, 42, 58, 0.55);
+}
+
+/* Squelettes de chargement */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-blush-100) 25%, var(--color-blush-50) 50%, var(--color-blush-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Lisibilité des graphiques Recharts */
+.recharts-cartesian-axis-tick text,
+.recharts-legend-item-text,
+.recharts-pie-label-text {
+  font-family: var(--font-body);
+  fill: rgba(92, 42, 58, 0.65);
+}
+
+.recharts-cartesian-grid line {
+  stroke: var(--color-line);
+}
+
+/* Respecte les préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
