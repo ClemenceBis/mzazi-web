@@ -146,7 +146,7 @@ export default function MedecinPatientesPage() {
                     <tr key={liaison.id} className="transition hover:bg-blush-50/60">
                       <td className="px-5 py-4">
                         <p className="font-bold text-wine-900">{liaison.patiente.prenom} {liaison.patiente.nom}</p>
-                        <p className="mt-0.5 text-xs text-wine-700/55">{liaison.patiente.user?.email}</p>
+                        <p className="mt-0.5 text-[13px] text-wine-700/55">{liaison.patiente.user?.email}</p>
                       </td>
                       <td className="px-5 py-4">
                         {grossesse ? (
@@ -154,7 +154,7 @@ export default function MedecinPatientesPage() {
                             <p className="inline-flex items-center gap-1.5 font-bold text-wine-900">
                               <CalendarDays size={14} className="text-rose-500" /> {semaines} SA
                             </p>
-                            <p className="mt-0.5 text-xs text-wine-700/55">{calculerTrimestre(semaines)}</p>
+                            <p className="mt-0.5 text-[13px] text-wine-700/55">{calculerTrimestre(semaines)}</p>
                           </>
                         ) : (
                           <span className="text-wine-700/45">Aucune grossesse en cours</span>
@@ -166,14 +166,14 @@ export default function MedecinPatientesPage() {
                         <div className="flex flex-wrap items-center justify-end gap-2">
                           <Link
                             to={`/medecin/consultations-prenatales?patienteId=${liaison.patiente.id}`}
-                            className="btn-soft !px-3 !py-1.5 !text-xs"
+                            className="btn-soft !px-3 !py-1.5 !text-[13px]"
                             title="Voir les consultations"
                           >
                             <ClipboardPlus size={14} /> CPN
                           </Link>
                           <Link
                             to={`/medecin/patientes/${liaison.patiente.id}`}
-                            className="btn-primary !px-3 !py-1.5 !text-xs"
+                            className="btn-primary !px-3 !py-1.5 !text-[13px]"
                           >
                             Dossier <ChevronRight size={14} />
                           </Link>

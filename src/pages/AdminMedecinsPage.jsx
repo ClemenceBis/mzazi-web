@@ -55,7 +55,7 @@ export default function AdminMedecinsPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
-                <tr className="border-b border-blush-100 text-xs font-semibold uppercase tracking-wide text-wine-700/50">
+                <tr className="border-b border-blush-100 text-[13px] font-semibold uppercase tracking-wide text-wine-700/50">
                   <th className="px-6 py-3">Médecin</th>
                   <th className="px-6 py-3">Contact</th>
                   <th className="px-6 py-3">Inscription</th>
@@ -67,12 +67,12 @@ export default function AdminMedecinsPage() {
                   <tr key={medecin.id} className="border-b border-blush-50 last:border-0">
                     <td className="px-6 py-4">
                       <p className="font-semibold text-wine-900">Dr {medecin.prenom} {medecin.nom}</p>
-                      <p className="text-xs text-wine-700/50">{medecin.specialite || "Spécialité non renseignée"}</p>
-                      <p className="text-xs text-wine-700/50">N° d'ordre : {medecin.numeroOrdre || "—"}</p>
+                      <p className="text-[13px] text-wine-700/50">{medecin.specialite || "Spécialité non renseignée"}</p>
+                      <p className="text-[13px] text-wine-700/50">N° d'ordre : {medecin.numeroOrdre || "—"}</p>
                     </td>
                     <td className="px-6 py-4 text-wine-700/70">
                       <p>{medecin.user?.email ?? "—"}</p>
-                      <p className="text-xs">{medecin.telephone || ""}</p>
+                      <p className="text-[13px]">{medecin.telephone || ""}</p>
                     </td>
                     <td className="px-6 py-4 text-wine-700/60">
                       {new Date(medecin.user?.createdAt ?? medecin.dateInscription).toLocaleDateString("fr-FR")}
@@ -82,14 +82,14 @@ export default function AdminMedecinsPage() {
                         <button
                           onClick={() => traiter(medecin, "valider")}
                           disabled={Boolean(enCours)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-600 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-emerald-600 disabled:opacity-50"
                         >
                           <Check size={14} /> {enCours === `${medecin.id}-valider` ? "Validation…" : "Valider"}
                         </button>
                         <button
                           onClick={() => traiter(medecin, "rejeter")}
                           disabled={Boolean(enCours)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 px-4 py-2 text-xs font-bold text-rose-500 transition hover:bg-rose-50 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 px-4 py-2 text-[13px] font-bold text-rose-500 transition hover:bg-rose-50 disabled:opacity-50"
                         >
                           <X size={14} /> Rejeter
                         </button>

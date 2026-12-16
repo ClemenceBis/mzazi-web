@@ -54,9 +54,9 @@ export default function AdminReferentielsPage() {
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
                   <span className={`block text-sm font-bold ${actif ? "text-rose-600" : "text-wine-900"}`}>{label}</span>
-                  <span className="rounded bg-blush-100 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-wine-700/70">{format}</span>
+                  <span className="rounded bg-blush-100 px-2 py-0.5 text-[12px] font-extrabold tracking-wide text-wine-700/70">{format}</span>
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-wine-700/55">{description}</span>
+                <span className="mt-1 block text-[13px] leading-relaxed text-wine-700/55">{description}</span>
               </span>
             </button>
           );

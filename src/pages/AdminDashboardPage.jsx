@@ -157,12 +157,12 @@ export default function AdminDashboardPage() {
                   </ResponsiveContainer>
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                     <span className="font-display text-2xl font-semibold text-wine-900">{formaterNombre(totalAlertes)}</span>
-                    <span className="text-[11px] font-bold uppercase tracking-wide text-wine-700/50">signalements</span>
+                    <span className="text-[13px] font-bold uppercase tracking-wide text-wine-700/50">signalements</span>
                   </div>
                 </div>
                 <ul className="mt-3 space-y-2">
                   {donneesAlertes.map((entree) => (
-                    <li key={entree.niveau} className="flex items-center gap-2 text-xs text-wine-700/70">
+                    <li key={entree.niveau} className="flex items-center gap-2 text-[13px] text-wine-700/70">
                       <span className="h-2 w-2 rounded-full" style={{ background: entree.couleur }} />
                       <span>{entree.libelle}</span>
                       <span className="ml-auto font-extrabold text-wine-900">{formaterNombre(entree.valeur)}</span>
@@ -186,7 +186,7 @@ export default function AdminDashboardPage() {
                       ? `${stats.medecinsEnAttente} demande${stats.medecinsEnAttente > 1 ? "s" : ""} en attente d'examen.`
                       : "Aucune demande en attente pour le moment."}
                   </p>
-                  <Link to="/admin/medecins" className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-rose-500 hover:underline">
+                  <Link to="/admin/medecins" className="mt-4 inline-flex items-center gap-1 text-[13px] font-extrabold text-rose-500 hover:underline">
                     Examiner les demandes <ArrowRight size={14} />
                   </Link>
                 </div>
@@ -203,7 +203,7 @@ export default function AdminDashboardPage() {
                   <p className="mt-1 text-sm text-wine-700/60">
                     {formaterNombre(stats.alertesNonLues)} alerte(s) non lue(s), dont {formaterNombre(stats.alertesRouges)} critique(s).
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-3 text-xs font-bold text-wine-700/60">
+                  <div className="mt-4 flex flex-wrap gap-3 text-[13px] font-bold text-wine-700/60">
                     <span className="inline-flex items-center gap-1.5"><CalendarDays size={14} className="text-rose-500" /> {formaterNombre(stats.rendezVousAVenir)} RDV</span>
                     <span className="inline-flex items-center gap-1.5"><MessageCircle size={14} className="text-rose-500" /> {formaterNombre(stats.messagesChatbot)} messages</span>
                   </div>

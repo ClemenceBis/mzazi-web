@@ -46,7 +46,7 @@ export default function FormField({
           </button>
         )}
       </div>
-      {error && <span className="mt-1 block text-xs font-medium text-rose-500">{error}</span>}
+      {error && <span className="mt-1 block text-[13px] font-medium text-rose-500">{error}</span>}
     </label>
   );
 }

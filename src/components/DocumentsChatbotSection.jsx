@@ -113,7 +113,7 @@ export default function DocumentsChatbotSection() {
       {succes && <Alert variant="success">{succes}</Alert>}
 
       <div className="panel p-5 shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-wider text-wine-700/50">Format accepté</p>
+        <p className="text-[13px] font-bold uppercase tracking-wider text-wine-700/50">Format accepté</p>
         <p className="mt-2 text-sm text-wine-700/80">
           <span className="font-semibold text-wine-900">.md</span> — fichier Markdown contenant le texte de connaissance.
           Le contenu est découpé en segments puis vectorisé pour la recherche par similarité.
@@ -141,24 +141,24 @@ export default function DocumentsChatbotSection() {
           <h3 className="mb-4 font-display text-lg font-medium text-wine-900">Ajouter un document</h3>
           <div className="grid gap-4">
             <label className="block">
-              <span className="mb-1 block text-xs font-bold text-wine-700/70">Titre</span>
+              <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Titre</span>
               <input value={nouveau.titre} onChange={(e) => majNouveau("titre", e.target.value)} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs font-bold text-wine-700/70">Source</span>
+              <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Source</span>
               <input value={nouveau.source} onChange={(e) => majNouveau("source", e.target.value)} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs font-bold text-wine-700/70">Fichier .md (optionnel)</span>
+              <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Fichier .md (optionnel)</span>
               <input
                 type="file"
                 accept=".md,text/markdown"
                 onChange={(e) => lireFichier(e.target.files?.[0], (contenu) => majNouveau("contenu", contenu))}
-                className="block w-full text-sm text-wine-700 file:mr-3 file:rounded-full file:border-0 file:bg-blush-100 file:px-4 file:py-2 file:text-xs file:font-bold file:text-wine-700 hover:file:bg-blush-200"
+                className="block w-full text-sm text-wine-700 file:mr-3 file:rounded-full file:border-0 file:bg-blush-100 file:px-4 file:py-2 file:text-[13px] file:font-bold file:text-wine-700 hover:file:bg-blush-200"
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs font-bold text-wine-700/70">Contenu Markdown</span>
+              <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Contenu Markdown</span>
               <textarea value={nouveau.contenu} onChange={(e) => majNouveau("contenu", e.target.value)} rows={10} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" placeholder="# Titre&#10;&#10;Contenu du document..." />
             </label>
           </div>
@@ -186,33 +186,33 @@ export default function DocumentsChatbotSection() {
               <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h3 className="font-display text-lg font-medium text-wine-900">{document.titre}</h3>
-                  <p className="text-xs text-wine-700/50">
+                  <p className="text-[13px] text-wine-700/50">
                     {document.source} · Version {document.version} · {document.nombreChunks} segments
                     {document.modeles?.length > 0 && ` · ${document.modeles.join(", ")}`}
                     {document.updatedAt && ` · Mis à jour le ${new Date(document.updatedAt).toLocaleDateString("fr-FR")}`}
                   </p>
                 </div>
-                <span className={`rounded-full px-3 py-1 text-xs font-bold ${document.actif ? "bg-emerald-50 text-emerald-700" : "bg-blush-100 text-wine-700/60"}`}>
+                <span className={`rounded-full px-3 py-1 text-[13px] font-bold ${document.actif ? "bg-emerald-50 text-emerald-700" : "bg-blush-100 text-wine-700/60"}`}>
                   {document.actif ? "Actif" : "Inactif"}
                 </span>
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-wine-700/70">Titre</span>
+                  <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Titre</span>
                   <input value={edition.titre ?? ""} onChange={(e) => majEdition(document.id, "titre", e.target.value)} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-wine-700/70">Source</span>
+                  <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Source</span>
                   <input value={edition.source ?? ""} onChange={(e) => majEdition(document.id, "source", e.target.value)} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" />
                 </label>
                 <label className="block lg:col-span-2">
-                  <span className="mb-1 block text-xs font-bold text-wine-700/70">Remplacer le contenu (facultatif, .md)</span>
+                  <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Remplacer le contenu (facultatif, .md)</span>
                   <input
                     type="file"
                     accept=".md,text/markdown"
                     onChange={(e) => lireFichier(e.target.files?.[0], (contenu) => majEdition(document.id, "contenu", contenu))}
-                    className="mb-2 block w-full text-sm text-wine-700 file:mr-3 file:rounded-full file:border-0 file:bg-blush-100 file:px-4 file:py-2 file:text-xs file:font-bold file:text-wine-700 hover:file:bg-blush-200"
+                    className="mb-2 block w-full text-sm text-wine-700 file:mr-3 file:rounded-full file:border-0 file:bg-blush-100 file:px-4 file:py-2 file:text-[13px] file:font-bold file:text-wine-700 hover:file:bg-blush-200"
                   />
                   <textarea value={edition.contenu ?? ""} onChange={(e) => majEdition(document.id, "contenu", e.target.value)} rows={5} placeholder="Laissez vide pour conserver le contenu actuel." className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" />
                 </label>

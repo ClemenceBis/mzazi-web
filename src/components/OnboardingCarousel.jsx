@@ -93,7 +93,7 @@ export default function OnboardingCarousel({ onFinish }) {
         >
           {slides.map((slide, i) => (
             <div key={slide.title} className="w-full shrink-0 px-1" aria-hidden={i !== active}>
-              <span className="mb-2 inline-block rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-600">
+              <span className="mb-2 inline-block rounded-full bg-rose-100 px-3 py-1 text-[13px] font-semibold text-rose-600">
                 {slide.badge}
               </span>
               <h1 className="font-display text-2xl font-semibold leading-tight text-wine-900 sm:text-3xl">

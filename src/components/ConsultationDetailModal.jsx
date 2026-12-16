@@ -21,7 +21,7 @@ function Ligne({ label, value }) {
 function Groupe({ titre, children }) {
   return (
     <div>
-      <h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-rose-500">{titre}</h4>
+      <h4 className="mb-1 text-[13px] font-bold uppercase tracking-wide text-rose-500">{titre}</h4>
       <div>{children}</div>
     </div>
   );
@@ -42,7 +42,7 @@ export default function ConsultationDetailModal({ consultation, onFermer }) {
       >
         <div className="mb-5 flex items-start justify-between">
           <div>
-            <p className="text-xs text-wine-700/50">Consultation du</p>
+            <p className="text-[13px] text-wine-700/50">Consultation du</p>
             <h3 className="font-display text-2xl text-wine-900">
               {new Date(c.dateMesure).toLocaleDateString("fr-FR")}
             </h3>

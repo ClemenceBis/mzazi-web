@@ -160,11 +160,11 @@ function ResumeAntecedents({ antecedents }) {
   return (
     <div className="space-y-3">
       <div>
-        <p className="mb-1 text-xs font-bold uppercase tracking-wide text-wine-700/60">Médicaux et chirurgicaux</p>
+        <p className="mb-1 text-[13px] font-bold uppercase tracking-wide text-wine-700/60">Médicaux et chirurgicaux</p>
         {problemes.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {problemes.map((label) => (
-              <span key={label} className="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-600">{label}</span>
+              <span key={label} className="rounded-full bg-rose-50 px-3 py-1 text-[13px] font-semibold text-rose-600">{label}</span>
             ))}
           </div>
         ) : (
@@ -173,11 +173,11 @@ function ResumeAntecedents({ antecedents }) {
       </div>
 
       <div>
-        <p className="mb-1 text-xs font-bold uppercase tracking-wide text-wine-700/60">Obstétricaux</p>
+        <p className="mb-1 text-[13px] font-bold uppercase tracking-wide text-wine-700/60">Obstétricaux</p>
         {obstetricaux.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {obstetricaux.map((label) => (
-              <span key={label} className="rounded-full bg-blush-100 px-3 py-1 text-xs font-semibold text-wine-700">{label}</span>
+              <span key={label} className="rounded-full bg-blush-100 px-3 py-1 text-[13px] font-semibold text-wine-700">{label}</span>
             ))}
           </div>
         ) : (
@@ -222,7 +222,7 @@ function resumeAntecedentsTexte(antecedents) {
 function ChampCompact({ label, value, onChange, type = "text", ...props }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-bold text-wine-700/70">{label}</span>
+      <span className="mb-1 block text-[13px] font-bold text-wine-700/70">{label}</span>
       <input
         type={type}
         value={value}
@@ -237,7 +237,7 @@ function ChampCompact({ label, value, onChange, type = "text", ...props }) {
 function SelectCompact({ label, value, onChange, options, placeholder = "Non renseigné" }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-bold text-wine-700/70">{label}</span>
+      <span className="mb-1 block text-[13px] font-bold text-wine-700/70">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -255,7 +255,7 @@ function SelectCompact({ label, value, onChange, options, placeholder = "Non ren
 function TexteLong({ label, value, onChange, placeholder }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-bold text-wine-700/70">{label}</span>
+      <span className="mb-1 block text-[13px] font-bold text-wine-700/70">{label}</span>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -290,9 +290,9 @@ function LigneConsultation({ item, onVoirDetail }) {
       <div>
         <p className="font-bold text-wine-900">
           {new Date(item.dateMesure).toLocaleDateString("fr-FR")}
-          {item.semaines != null && <span className="ml-2 text-xs font-normal text-wine-700/50">{item.semaines} SA</span>}
+          {item.semaines != null && <span className="ml-2 text-[13px] font-normal text-wine-700/50">{item.semaines} SA</span>}
         </p>
-        <p className="text-xs text-wine-700/60">
+        <p className="text-[13px] text-wine-700/60">
           {item.poids && `${item.poids} kg`}
           {item.tensionSystolique && ` · ${item.tensionSystolique}/${item.tensionDiastolique ?? "—"} mmHg`}
           {item.bcf && ` · BCF ${item.bcf}`}
@@ -300,7 +300,7 @@ function LigneConsultation({ item, onVoirDetail }) {
       </div>
       <div className="flex items-center gap-3">
         <AlertBadge niveau={item.niveauAlerte} />
-        <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-500">
+        <span className="inline-flex items-center gap-1 text-[13px] font-bold text-rose-500">
           <Eye size={14} /> Détails
         </span>
       </div>
@@ -343,9 +343,9 @@ function FormulaireAntecedents({ patienteId, initial, onEnregistres, onAnnuler }
 
   return (
     <div className="rounded-xl border border-blush-200 bg-white p-4">
-      {erreur && <p className="mb-3 text-xs font-semibold text-rose-500">{erreur}</p>}
+      {erreur && <p className="mb-3 text-[13px] font-semibold text-rose-500">{erreur}</p>}
 
-      <h5 className="mb-2 text-xs font-bold uppercase tracking-wide text-rose-500">Antécédents médicaux</h5>
+      <h5 className="mb-2 text-[13px] font-bold uppercase tracking-wide text-rose-500">Antécédents médicaux</h5>
       <div className="grid gap-2 sm:grid-cols-2">
         {ANTECEDENTS_MEDICAUX.map(([cle, label]) => (
           <CaseCompact key={cle} label={label} checked={form[cle]} onChange={champ(cle)} />
@@ -356,14 +356,14 @@ function FormulaireAntecedents({ patienteId, initial, onEnregistres, onAnnuler }
         <ChampCompact label="Autres problèmes" value={form.autresProblemes} onChange={champ("autresProblemes")} />
       </div>
 
-      <h5 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-rose-500">Antécédents chirurgicaux</h5>
+      <h5 className="mb-2 mt-5 text-[13px] font-bold uppercase tracking-wide text-rose-500">Antécédents chirurgicaux</h5>
       <div className="grid gap-2 sm:grid-cols-2">
         {ANTECEDENTS_CHIRURGICAUX.map(([cle, label]) => (
           <CaseCompact key={cle} label={label} checked={form[cle]} onChange={champ(cle)} />
         ))}
       </div>
 
-      <h5 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-rose-500">Antécédents obstétricaux</h5>
+      <h5 className="mb-2 mt-5 text-[13px] font-bold uppercase tracking-wide text-rose-500">Antécédents obstétricaux</h5>
       <div className="grid gap-3 sm:grid-cols-4">
         <ChampCompact label="Gestité" type="number" min="0" step="1" value={form.gestite} onChange={champ("gestite")} />
         <ChampCompact label="Parité" type="number" min="0" step="1" value={form.parite} onChange={champ("parite")} />
@@ -386,11 +386,11 @@ function FormulaireAntecedents({ patienteId, initial, onEnregistres, onAnnuler }
         <button
           onClick={enregistrer}
           disabled={enCours}
-          className="inline-flex items-center gap-1 rounded-full bg-rose-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-600 disabled:opacity-60"
+          className="inline-flex items-center gap-1 rounded-full bg-rose-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-rose-600 disabled:opacity-60"
         >
           <Save size={14} /> {enCours ? "Enregistrement…" : "Enregistrer les antécédents et poursuivre"}
         </button>
-        <button onClick={onAnnuler} className="rounded-full px-4 py-2 text-xs font-bold text-wine-700/60 hover:text-wine-900">
+        <button onClick={onAnnuler} className="rounded-full px-4 py-2 text-[13px] font-bold text-wine-700/60 hover:text-wine-900">
           {initial ? "Annuler la mise à jour" : "Annuler la consultation"}
         </button>
       </div>
@@ -444,19 +444,19 @@ function EtapeAntecedents({ patienteId, antecedents, chargement, erreurChargemen
         <p className="flex items-center gap-2 text-sm font-bold text-wine-900">
           <Stethoscope size={16} className="text-rose-500" /> Antécédents connus de la patiente
         </p>
-        <p className="mt-1 text-xs text-wine-700/60">
+        <p className="mt-1 text-[13px] text-wine-700/60">
           Vérifiez ces informations avant de saisir les constantes de la consultation.
         </p>
       </div>
       <ResumeAntecedents antecedents={antecedents} />
       <div className="flex flex-wrap gap-2 pt-1">
-        <button onClick={onPoursuivre} className="rounded-full bg-rose-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-600">
+        <button onClick={onPoursuivre} className="rounded-full bg-rose-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-rose-600">
           Poursuivre la consultation
         </button>
-        <button onClick={() => setModifier(true)} className="rounded-full bg-blush-100 px-4 py-2 text-xs font-bold text-wine-700 transition hover:bg-blush-200">
+        <button onClick={() => setModifier(true)} className="rounded-full bg-blush-100 px-4 py-2 text-[13px] font-bold text-wine-700 transition hover:bg-blush-200">
           Mettre à jour les antécédents
         </button>
-        <button onClick={onAnnuler} className="rounded-full px-4 py-2 text-xs font-bold text-wine-700/60 hover:text-wine-900">
+        <button onClick={onAnnuler} className="rounded-full px-4 py-2 text-[13px] font-bold text-wine-700/60 hover:text-wine-900">
           Annuler
         </button>
       </div>
@@ -532,15 +532,15 @@ function FormulaireConsultation({ antecedents, enCours, erreur, onEnregistrer, o
   return (
     <div className="rounded-xl border border-blush-200 bg-white p-4">
       <div className="mb-3 rounded-lg bg-blush-50 px-3 py-2">
-        <p className="text-xs font-bold uppercase tracking-wide text-wine-700/60">Antécédents de la patiente</p>
+        <p className="text-[13px] font-bold uppercase tracking-wide text-wine-700/60">Antécédents de la patiente</p>
         <p className="mt-1 text-sm text-wine-700">{resumeAntecedentsTexte(antecedents)}</p>
       </div>
 
       {(erreurValidation || erreur) && (
-        <p className="mb-3 rounded-lg bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600">{erreurValidation || erreur}</p>
+        <p className="mb-3 rounded-lg bg-rose-50 px-3 py-2 text-[13px] font-semibold text-rose-600">{erreurValidation || erreur}</p>
       )}
 
-      <h5 className="mb-2 text-xs font-bold uppercase tracking-wide text-rose-500">Constantes maternelles</h5>
+      <h5 className="mb-2 text-[13px] font-bold uppercase tracking-wide text-rose-500">Constantes maternelles</h5>
       <div className="grid gap-3 sm:grid-cols-3">
         <ChampCompact label="Date" type="date" value={nouvelle.dateMesure} onChange={champ("dateMesure")} />
         <ChampCompact label="Mois / semaines accomplis" value={nouvelle.moisSemainesAccomplis} onChange={champ("moisSemainesAccomplis")} />
@@ -552,7 +552,7 @@ function FormulaireConsultation({ antecedents, enCours, erreur, onEnregistrer, o
         <CaseCompact label="Mictalgie" checked={nouvelle.mictalgie} onChange={champ("mictalgie")} />
       </div>
 
-      <h5 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-rose-500">Évaluation fœtale et suivi</h5>
+      <h5 className="mb-2 mt-5 text-[13px] font-bold uppercase tracking-wide text-rose-500">Évaluation fœtale et suivi</h5>
       <div className="grid gap-3 sm:grid-cols-3">
         <ChampCompact label="Hauteur utérine (cm)" type="number" min="5" max="60" step="0.1" value={nouvelle.hauteurUterine} onChange={champ("hauteurUterine")} />
         <ChampCompact label="BCF" value={nouvelle.bcf} onChange={champ("bcf")} />
@@ -560,7 +560,7 @@ function FormulaireConsultation({ antecedents, enCours, erreur, onEnregistrer, o
         <SelectCompact label="Présentation" value={nouvelle.presentation} onChange={champ("presentation")} options={LABELS_PRESENTATION} />
       </div>
 
-      <h5 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-rose-500">Signes d'alerte</h5>
+      <h5 className="mb-2 mt-5 text-[13px] font-bold uppercase tracking-wide text-rose-500">Signes d'alerte</h5>
       <div className="flex flex-wrap gap-5">
         <CaseCompact label="Pertes de sang" checked={nouvelle.pertesSang} onChange={champ("pertesSang")} />
         <CaseCompact label="Pertes d'eau" checked={nouvelle.pertesEau} onChange={champ("pertesEau")} />
@@ -568,14 +568,14 @@ function FormulaireConsultation({ antecedents, enCours, erreur, onEnregistrer, o
         <CaseCompact label="Contractions" checked={nouvelle.contractions} onChange={champ("contractions")} />
       </div>
 
-      <h5 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-rose-500">Examens</h5>
+      <h5 className="mb-2 mt-5 text-[13px] font-bold uppercase tracking-wide text-rose-500">Examens</h5>
       <div className="grid gap-3 sm:grid-cols-3">
         <SelectCompact label="Albuminurie" value={nouvelle.albuminurie} onChange={champ("albuminurie")} options={LABELS_RESULTAT_TEST} placeholder="Non testé" />
         <SelectCompact label="Glycosurie" value={nouvelle.glycosurie} onChange={champ("glycosurie")} options={LABELS_RESULTAT_TEST} placeholder="Non testé" />
         <SelectCompact label="Bassin / promontoire" value={nouvelle.bassinPromontoire} onChange={champ("bassinPromontoire")} options={LABELS_ACCESSIBILITE} placeholder="Non évalué" />
       </div>
 
-      <h5 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-rose-500">Observations et recommandations</h5>
+      <h5 className="mb-2 mt-5 text-[13px] font-bold uppercase tracking-wide text-rose-500">Observations et recommandations</h5>
       <div className="grid gap-3 sm:grid-cols-2">
         <SelectCompact label="Décision du centre" value={nouvelle.decisionCentre} onChange={champ("decisionCentre")} options={LABELS_DECISION_CENTRE} />
         <ChampCompact label="Raison de référence" value={nouvelle.raisonReference} onChange={champ("raisonReference")} />
@@ -601,11 +601,11 @@ function FormulaireConsultation({ antecedents, enCours, erreur, onEnregistrer, o
         <button
           onClick={enregistrer}
           disabled={enCours}
-          className="rounded-full bg-rose-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-600 disabled:opacity-60"
+          className="rounded-full bg-rose-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-rose-600 disabled:opacity-60"
         >
           {enCours ? "Enregistrement…" : "Enregistrer la consultation"}
         </button>
-        <button onClick={onAnnuler} className="rounded-full px-4 py-2 text-xs font-bold text-wine-700/60 hover:text-wine-900">
+        <button onClick={onAnnuler} className="rounded-full px-4 py-2 text-[13px] font-bold text-wine-700/60 hover:text-wine-900">
           Annuler
         </button>
       </div>
@@ -685,11 +685,11 @@ function EtapeExamens({ grossesseId, onTerminer }) {
 
       <div className="rounded-xl border border-blush-200 bg-white p-4">
         <p className="text-sm font-bold text-wine-900">Des examens complémentaires sont-ils nécessaires ?</p>
-        <p className="mt-1 text-xs text-wine-700/60">
+        <p className="mt-1 text-[13px] text-wine-700/60">
           Vous pouvez prescrire un examen de laboratoire ou une imagerie, puis saisir les résultats déjà disponibles.
         </p>
 
-        {erreur && <p className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600">{erreur}</p>}
+        {erreur && <p className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-[13px] font-semibold text-rose-600">{erreur}</p>}
 
         {examens.length > 0 && (
           <ul className="mt-3 space-y-2">
@@ -697,13 +697,13 @@ function EtapeExamens({ grossesseId, onTerminer }) {
               <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-blush-50 px-3 py-2">
                 <div>
                   <p className="text-sm font-bold text-wine-900">{item.titre}</p>
-                  <p className="text-xs text-wine-700/60">
+                  <p className="text-[13px] text-wine-700/60">
                     {TYPES_EXAMEN[item.type] ?? item.type}
                     {item.dateResultat && ` · ${new Date(item.dateResultat).toLocaleDateString("fr-FR")}`}
                     {item.conclusion && ` · ${item.conclusion}`}
                   </p>
                 </div>
-                <button onClick={() => supprimerExamen(item.id)} className="text-xs font-bold text-rose-500 hover:underline">
+                <button onClick={() => supprimerExamen(item.id)} className="text-[13px] font-bold text-rose-500 hover:underline">
                   Retirer
                 </button>
               </li>
@@ -726,21 +726,21 @@ function EtapeExamens({ grossesseId, onTerminer }) {
               <button
                 onClick={enregistrerExamen}
                 disabled={enCours}
-                className="rounded-full bg-rose-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-600 disabled:opacity-60"
+                className="rounded-full bg-rose-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-rose-600 disabled:opacity-60"
               >
                 {enCours ? "Enregistrement…" : "Enregistrer l'examen"}
               </button>
-              <button onClick={() => setSaisieOuverte(false)} className="rounded-full px-4 py-2 text-xs font-bold text-wine-700/60 hover:text-wine-900">
+              <button onClick={() => setSaisieOuverte(false)} className="rounded-full px-4 py-2 text-[13px] font-bold text-wine-700/60 hover:text-wine-900">
                 Fermer
               </button>
             </div>
           </div>
         ) : (
           <div className="mt-4 flex flex-wrap gap-2">
-            <button onClick={() => setSaisieOuverte(true)} className="rounded-full bg-blush-100 px-4 py-2 text-xs font-bold text-wine-700 transition hover:bg-blush-200">
+            <button onClick={() => setSaisieOuverte(true)} className="rounded-full bg-blush-100 px-4 py-2 text-[13px] font-bold text-wine-700 transition hover:bg-blush-200">
               Oui, prescrire des examens
             </button>
-            <button onClick={onTerminer} className="rounded-full bg-rose-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-600">
+            <button onClick={onTerminer} className="rounded-full bg-rose-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-rose-600">
               Non, terminer la consultation
             </button>
           </div>
@@ -748,7 +748,7 @@ function EtapeExamens({ grossesseId, onTerminer }) {
       </div>
 
       {saisieOuverte && (
-        <button onClick={onTerminer} className="text-xs font-bold text-wine-700/60 hover:text-wine-900">
+        <button onClick={onTerminer} className="text-[13px] font-bold text-wine-700/60 hover:text-wine-900">
           Terminer la consultation sans autre examen
         </button>
       )}
@@ -826,13 +826,13 @@ function NouvelleConsultation({ patienteId, grossesseId, onConsultationEnregistr
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm font-bold text-wine-900">Nouvelle consultation prénatale</p>
-          <p className="text-xs text-wine-700/60">Antécédents, constantes et suivi, puis examens complémentaires si besoin.</p>
+          <p className="text-[13px] text-wine-700/60">Antécédents, constantes et suivi, puis examens complémentaires si besoin.</p>
         </div>
         <div className="flex flex-wrap gap-1">
           {etapes.map(([cle, label]) => (
             <span
               key={cle}
-              className={`rounded-full px-3 py-1 text-xs font-bold ${
+              className={`rounded-full px-3 py-1 text-[13px] font-bold ${
                 etape === cle ? "bg-rose-500 text-white" : "bg-white text-wine-700/60"
               }`}
             >
@@ -884,7 +884,7 @@ function BlocTrimestre({ trimestre, consultations, ouvertParDefaut, onVoirDetail
       >
         <div>
           <p className="font-display text-base text-wine-900">{trimestre.titre}</p>
-          <p className="text-xs text-wine-700/60">{trimestre.sousTitre} · {consultations.length} consultation{consultations.length > 1 ? "s" : ""}</p>
+          <p className="text-[13px] text-wine-700/60">{trimestre.sousTitre} · {consultations.length} consultation{consultations.length > 1 ? "s" : ""}</p>
         </div>
         {ouvert ? <ChevronUp size={18} className="text-wine-700/50" /> : <ChevronDown size={18} className="text-wine-700/50" />}
       </button>
@@ -918,11 +918,11 @@ export default function ConsultationsTrimestre({ patienteId, parametres, ddr, gr
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-blush-50 px-4 py-3">
           <div>
             <p className="text-sm font-bold text-wine-900">Enregistrer une consultation</p>
-            <p className="text-xs text-wine-700/60">Vérifiez les antécédents, saisissez les constantes puis les examens éventuels.</p>
+            <p className="text-[13px] text-wine-700/60">Vérifiez les antécédents, saisissez les constantes puis les examens éventuels.</p>
           </div>
           <button
             onClick={() => setNouvelleOuverte(true)}
-            className="inline-flex items-center gap-1 rounded-full bg-rose-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-600"
+            className="inline-flex items-center gap-1 rounded-full bg-rose-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-rose-600"
           >
             <Plus size={14} /> Nouvelle consultation
           </button>

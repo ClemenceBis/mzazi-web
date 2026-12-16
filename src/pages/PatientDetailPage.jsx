@@ -86,7 +86,7 @@ const nettoyer = (data) => Object.fromEntries(Object.entries(data).map(([key, va
 
 // Composant réutilisable pour un champ (input ou select)
 function Champ({ label, value, onChange, type = "text", options, ...props }) {
-  return <label className="block"><span className="mb-1 block text-xs font-bold text-wine-700/70">{label}</span>
+  return <label className="block"><span className="mb-1 block text-[13px] font-bold text-wine-700/70">{label}</span>
     {options ? <select value={value ?? ""} onChange={(e) => onChange(e.target.value)} className="field" {...props}>
       <option value="">Non renseigné</option>{options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}
     </select> : <input type={type} value={value ?? ""} onChange={(e) => onChange(e.target.value)} className="field" {...props} />}
@@ -309,11 +309,11 @@ export default function PatientDetailPage() {
           <p className="mt-1 font-display text-xl font-semibold text-wine-900">{semaines} SA · {calculerTrimestre(semaines)}</p>
         </div>
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-wine-700/50">Date présumée d'accouchement</p>
+          <p className="text-[13px] font-bold uppercase tracking-wide text-wine-700/50">Date présumée d'accouchement</p>
           <p className="mt-1 font-bold text-wine-900">{new Date(grossesse.dpa).toLocaleDateString("fr-FR")}</p>
         </div>
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-wine-700/50">Début de grossesse</p>
+          <p className="text-[13px] font-bold uppercase tracking-wide text-wine-700/50">Début de grossesse</p>
           <p className="mt-1 font-bold text-wine-900">{new Date(grossesse.ddr).toLocaleDateString("fr-FR")}</p>
         </div>
       </Card>
@@ -366,7 +366,7 @@ export default function PatientDetailPage() {
               <li key={item.id} className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-blush-200 bg-blush-50/50 p-4">
                 <div>
                   <p className="font-bold text-wine-900">{item.titre}</p>
-                  <p className="text-xs text-wine-700/60">{item.type === "ECHOGRAPHIE" ? "Échographie" : item.type === "LABORATOIRE" ? "Laboratoire" : "Autre"} · {new Date(item.dateResultat).toLocaleDateString("fr-FR")}</p>
+                  <p className="text-[13px] text-wine-700/60">{item.type === "ECHOGRAPHIE" ? "Échographie" : item.type === "LABORATOIRE" ? "Laboratoire" : "Autre"} · {new Date(item.dateResultat).toLocaleDateString("fr-FR")}</p>
                   {item.description && <p className="mt-1 text-sm text-wine-700">{item.description}</p>}
                   {item.conclusion && <p className="mt-1 text-sm font-semibold text-wine-900">Conclusion : {item.conclusion}</p>}
                 </div>
@@ -391,7 +391,7 @@ export default function PatientDetailPage() {
 
       <div className="mt-6"><Section title="Prochain rendez-vous" icon={CalendarDays}>
         <form onSubmit={planifierRendezVous} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="block"><span className="mb-1 block text-xs font-bold text-wine-700/70">Grossesse</span>
+          <label className="block"><span className="mb-1 block text-[13px] font-bold text-wine-700/70">Grossesse</span>
             <select value={rdvGrossesseId} onChange={(e) => setRdvGrossesseId(e.target.value)} className="field" required>
               <option value="">Choisir une grossesse</option>
               {grossesses.map((item) => <option key={item.id} value={item.id}>Du {new Date(item.ddr).toLocaleDateString("fr-FR")}</option>)}
@@ -420,11 +420,11 @@ export default function PatientDetailPage() {
                     <span className="ml-2 text-wine-700/60">{rdv.motif || "Consultation de suivi"}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-blush-100 px-2.5 py-1 text-xs font-semibold text-wine-700/70">{rdv.statut?.replace("_", " ") ?? "PLANIFIÉ"}</span>
+                    <span className="rounded-full bg-blush-100 px-2.5 py-1 text-[13px] font-semibold text-wine-700/70">{rdv.statut?.replace("_", " ") ?? "PLANIFIÉ"}</span>
                     <select
                       value={rdv.statut ?? "PLANIFIE"}
                       onChange={(e) => changerStatutRdv(rdv.id, e.target.value)}
-                      className="rounded-lg border border-blush-200 bg-white px-2 py-1 text-xs font-semibold text-wine-700"
+                      className="rounded-lg border border-blush-200 bg-white px-2 py-1 text-[13px] font-semibold text-wine-700"
                       aria-label="Modifier le statut du rendez-vous"
                     >
                       <option value="PLANIFIE">Planifié</option>

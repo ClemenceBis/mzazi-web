@@ -161,7 +161,7 @@ export default function MedecinDashboardPage() {
         title={`Bonjour${profil?.prenom ? `, Dr ${profil.prenom}` : ""}`}
         description="Suivi de vos patientes, alertes et rendez-vous. Toutes les données affichées proviennent de votre activité réelle."
         actions={
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-wine-700/70">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[13px] font-bold text-wine-700/70">
             <CalendarDays size={15} className="text-rose-500" />
             {formatAujourdhui.format(new Date())}
           </span>
@@ -324,12 +324,12 @@ export default function MedecinDashboardPage() {
                   </ResponsiveContainer>
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                     <span className="font-display text-2xl font-semibold text-wine-900">{formaterNombre(totalAlertes)}</span>
-                    <span className="text-[11px] font-bold uppercase tracking-wide text-wine-700/50">signalements</span>
+                    <span className="text-[13px] font-bold uppercase tracking-wide text-wine-700/50">signalements</span>
                   </div>
                 </div>
                 <ul className="mt-3 space-y-2">
                   {donneesAlertes.map((entree) => (
-                    <li key={entree.niveau} className="flex items-center gap-2 text-xs text-wine-700/70">
+                    <li key={entree.niveau} className="flex items-center gap-2 text-[13px] text-wine-700/70">
                       <span className="h-2 w-2 rounded-full" style={{ background: entree.couleur }} />
                       <span>{entree.libelle}</span>
                       <span className="ml-auto font-extrabold text-wine-900">{formaterNombre(entree.valeur)}</span>
@@ -399,7 +399,7 @@ export default function MedecinDashboardPage() {
                     <CalendarDays size={18} className="text-rose-500" />
                     <h3 className="font-display text-base font-semibold text-wine-900">Prochains rendez-vous</h3>
                   </div>
-                  <Link to="/medecin/patientes" className="inline-flex items-center gap-1 text-xs font-extrabold text-rose-500 hover:underline">
+                  <Link to="/medecin/patientes" className="inline-flex items-center gap-1 text-[13px] font-extrabold text-rose-500 hover:underline">
                     Toutes les patientes <ArrowRight size={14} />
                   </Link>
                 </div>
@@ -419,7 +419,7 @@ export default function MedecinDashboardPage() {
                       <li key={rdv.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-blush-50/50">
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl bg-blush-100 text-rose-600">
-                            <span className="text-[10px] font-extrabold uppercase leading-none">
+                            <span className="text-[12px] font-extrabold uppercase leading-none">
                               {new Date(rdv.dateRdv).toLocaleDateString("fr-FR", { month: "short" })}
                             </span>
                             <span className="font-display text-base font-semibold leading-tight">
@@ -428,11 +428,11 @@ export default function MedecinDashboardPage() {
                           </div>
                           <div className="min-w-0">
                             <p className="truncate font-bold text-wine-900">{rdv.prenom} {rdv.nom}</p>
-                            <p className="truncate text-xs text-wine-700/55">{rdv.motif || "Consultation de suivi"}</p>
+                            <p className="truncate text-[13px] text-wine-700/55">{rdv.motif || "Consultation de suivi"}</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="text-xs font-bold text-wine-700/70">{formaterDateHeure(rdv.dateRdv)}</span>
+                          <span className="text-[13px] font-bold text-wine-700/70">{formaterDateHeure(rdv.dateRdv)}</span>
                           <StatusBadge statut={rdv.statut} />
                           {rdv.patienteId && (
                             <Link
@@ -457,7 +457,7 @@ export default function MedecinDashboardPage() {
                       <ShieldAlert size={18} className="text-rose-500" />
                       <h3 className="font-display text-base font-semibold text-wine-900">Points d'attention</h3>
                     </div>
-                    <Link to="/medecin/alertes" className="text-xs font-extrabold text-rose-500 hover:underline">Voir les alertes</Link>
+                    <Link to="/medecin/alertes" className="text-[13px] font-extrabold text-rose-500 hover:underline">Voir les alertes</Link>
                   </div>
                   {pointsAttention.length === 0 ? (
                     <p className="px-5 py-7 text-center text-sm text-wine-700/55">
@@ -475,7 +475,7 @@ export default function MedecinDashboardPage() {
                               </span>
                               <span className="min-w-0">
                                 <span className="block truncate text-sm font-bold text-wine-900">{point.titre}</span>
-                                <span className="block text-xs text-wine-700/55">{point.detail}</span>
+                                <span className="block text-[13px] text-wine-700/55">{point.detail}</span>
                               </span>
                               <ArrowRight size={14} className="ml-auto mt-1 shrink-0 text-wine-700/30" />
                             </Link>
@@ -503,7 +503,7 @@ export default function MedecinDashboardPage() {
                           <span className="min-w-0 flex-1 truncate text-sm font-semibold text-wine-700">
                             {ACTIONS[activite.action] ?? capitaliser(activite.action?.replaceAll("_", " ").toLowerCase())}
                           </span>
-                          <span className="shrink-0 text-xs text-wine-700/45">{formaterHeure(activite.createdAt)}</span>
+                          <span className="shrink-0 text-[13px] text-wine-700/45">{formaterHeure(activite.createdAt)}</span>
                         </li>
                       ))}
                     </ul>
@@ -520,7 +520,7 @@ export default function MedecinDashboardPage() {
               </span>
               <div>
                 <p className="text-sm font-bold text-wine-900">Gestion détaillée des patientes</p>
-                <p className="text-xs text-wine-700/55">Recherche, filtres, dossiers médicaux et consultations prénatales.</p>
+                <p className="text-[13px] text-wine-700/55">Recherche, filtres, dossiers médicaux et consultations prénatales.</p>
               </div>
             </div>
             <Link to="/medecin/patientes" className="btn-primary">

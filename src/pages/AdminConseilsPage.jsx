@@ -77,7 +77,7 @@ export default function AdminConseilsPage() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-lg font-medium text-wine-900">{referentiel.libelle}</h2>
-              <p className="text-xs text-wine-700/50">
+              <p className="text-[13px] text-wine-700/50">
                 Version {referentiel.version ?? "—"}
                 {referentiel.updatedAt && ` · Mis à jour le ${new Date(referentiel.updatedAt).toLocaleDateString("fr-FR")}`}
               </p>
@@ -88,7 +88,7 @@ export default function AdminConseilsPage() {
             </label>
           </div>
 
-          <div className="mb-4 rounded-xl bg-blush-50 px-4 py-3 text-xs leading-relaxed text-wine-700/70">
+          <div className="mb-4 rounded-xl bg-blush-50 px-4 py-3 text-[13px] leading-relaxed text-wine-700/70">
             <p className="font-bold text-wine-700">Format attendu (JSON)</p>
             <p className="mt-1">
               Tableau d'objets avec <code className="rounded bg-white px-1">semaineMin</code>,{" "}
@@ -101,12 +101,12 @@ export default function AdminConseilsPage() {
           </div>
 
           <label className="block">
-            <span className="mb-1 block text-xs font-bold text-wine-700/70">Contenu (JSON)</span>
+            <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Contenu (JSON)</span>
             <textarea
               value={contenu}
               onChange={(e) => setContenu(e.target.value)}
               rows={24}
-              className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 font-mono text-xs text-wine-900 outline-none focus:border-rose-400"
+              className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 font-mono text-[13px] text-wine-900 outline-none focus:border-rose-400"
             />
           </label>
 

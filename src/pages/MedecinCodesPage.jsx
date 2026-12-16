@@ -101,7 +101,7 @@ export default function MedecinCodesPage() {
                     <tr key={code.id} className="transition hover:bg-blush-50/50">
                       <td className="px-5 py-4 font-mono font-bold tracking-wide text-wine-900">{code.code}</td>
                       <td className="px-5 py-4">
-                        <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${
+                        <span className={`inline-flex rounded-full px-2.5 py-1 text-[13px] font-bold ${
                           code.utilise ? "bg-blush-100 text-wine-700/60"
                             : expire ? "bg-rose-50 text-rose-600"
                               : "bg-emerald-50 text-emerald-700"
@@ -115,7 +115,7 @@ export default function MedecinCodesPage() {
                           type="button"
                           onClick={() => copier(code.code)}
                           disabled={!disponible}
-                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-500 hover:underline disabled:cursor-not-allowed disabled:text-wine-700/30 disabled:no-underline"
+                          className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-rose-500 hover:underline disabled:cursor-not-allowed disabled:text-wine-700/30 disabled:no-underline"
                         >
                           {codeCopie === code.code ? <Check size={14} /> : <Copy size={14} />}
                           {codeCopie === code.code ? "Copié" : "Copier"}

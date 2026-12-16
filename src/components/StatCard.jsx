@@ -28,7 +28,7 @@ export default function StatCard({
       <span className={`absolute inset-x-0 top-0 h-0.5 ${couleurs.bar}`} aria-hidden="true" />
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-wide text-wine-700/50">{label}</p>
+          <p className="text-[13px] font-bold uppercase tracking-wide text-wine-700/50">{label}</p>
           {loading ? (
             <Skeleton className="mt-3 h-8 w-16" />
           ) : (
@@ -43,9 +43,9 @@ export default function StatCard({
           </span>
         )}
       </div>
-      {hint && <p className="mt-2 text-xs leading-relaxed text-wine-700/55">{hint}</p>}
+      {hint && <p className="mt-2 text-[13px] leading-relaxed text-wine-700/55">{hint}</p>}
       {to && (
-        <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-rose-500 opacity-0 transition group-hover:opacity-100 sm:opacity-100">
+        <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-rose-500 opacity-0 transition group-hover:opacity-100 sm:opacity-100">
           Ouvrir <ArrowUpRight size={13} />
         </span>
       )}

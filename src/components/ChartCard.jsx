@@ -9,7 +9,7 @@ export default function ChartCard({ title, subtitle, icon: Icon, action, childre
             {Icon && <Icon size={17} className="shrink-0 text-rose-500" />}
             <h3 className="font-display text-base font-semibold text-wine-900">{title}</h3>
           </div>
-          {subtitle && <p className="mt-1 text-xs text-wine-700/55">{subtitle}</p>}
+          {subtitle && <p className="mt-1 text-[13px] text-wine-700/55">{subtitle}</p>}
         </div>
         {action}
       </div>

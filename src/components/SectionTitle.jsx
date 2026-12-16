@@ -6,7 +6,7 @@ export default function SectionTitle({ icon: Icon, title, description, action, c
           {Icon && <Icon size={18} className="text-rose-500" />}
           <h3 className="font-display text-lg font-semibold text-wine-900">{title}</h3>
         </div>
-        {description && <p className="mt-1 text-xs text-wine-700/55">{description}</p>}
+        {description && <p className="mt-1 text-[13px] text-wine-700/55">{description}</p>}
       </div>
       {action}
     </div>

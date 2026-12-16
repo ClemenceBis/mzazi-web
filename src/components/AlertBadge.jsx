@@ -8,7 +8,7 @@ const config = {
 export default function AlertBadge({ niveau = "NON_EVALUE", compact = false }) {
   const c = config[niveau] ?? config.NON_EVALUE;
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${c.bg} ${c.text} ${c.ring}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-bold ring-1 ring-inset ${c.bg} ${c.text} ${c.ring}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />
       {compact ? niveau : c.label}
     </span>

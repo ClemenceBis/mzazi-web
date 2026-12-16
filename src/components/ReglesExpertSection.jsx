@@ -147,17 +147,17 @@ export default function ReglesExpertSection() {
       {resume && (
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="panel p-5 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-wider text-wine-700/50">Règles actives</p>
+            <p className="text-[13px] font-bold uppercase tracking-wider text-wine-700/50">Règles actives</p>
             <p className="mt-1 font-display text-3xl text-wine-900">{resume.nombreRegles}</p>
-            <p className="mt-1 text-xs text-wine-700/50">Base statique + documents actifs</p>
+            <p className="mt-1 text-[13px] text-wine-700/50">Base statique + documents actifs</p>
           </div>
           <div className="panel p-5 shadow-sm sm:col-span-2">
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-wine-700/50">Répartition</p>
+            <p className="mb-2 text-[13px] font-bold uppercase tracking-wider text-wine-700/50">Répartition</p>
             <div className="flex flex-wrap gap-2">
               {["ROUGE", "ORANGE", "VERT", "NON_EVALUE"]
                 .filter((n) => resume.repartition[n])
                 .map((n) => (
-                  <span key={n} className="rounded-full bg-blush-100 px-3 py-1 text-xs font-bold text-wine-700">
+                  <span key={n} className="rounded-full bg-blush-100 px-3 py-1 text-[13px] font-bold text-wine-700">
                     {n} : {resume.repartition[n]}
                   </span>
                 ))}
@@ -167,7 +167,7 @@ export default function ReglesExpertSection() {
       )}
 
       <div className="panel p-5 shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-wider text-wine-700/50">Format accepté</p>
+        <p className="text-[13px] font-bold uppercase tracking-wider text-wine-700/50">Format accepté</p>
         <p className="mt-2 text-sm text-wine-700/80">
           <span className="font-semibold text-wine-900">.json</span> — tableau de règles. Chaque règle doit contenir{" "}
           <code className="rounded bg-blush-100 px-1">id</code>,{" "}
@@ -175,12 +175,12 @@ export default function ReglesExpertSection() {
           <code className="rounded bg-blush-100 px-1">conditions</code> (champ + egaleA) et{" "}
           <code className="rounded bg-blush-100 px-1">explication</code>.
         </p>
-        <p className="mt-2 text-xs text-wine-700/55">
+        <p className="mt-2 text-[13px] text-wine-700/55">
           Champs autorisés : {CHAMPS.join(", ")}.
         </p>
         <details className="mt-3">
-          <summary className="cursor-pointer text-xs font-bold text-rose-600">Voir un modèle JSON</summary>
-          <pre className="mt-2 overflow-auto rounded-xl bg-wine-900 p-4 text-xs leading-relaxed text-blush-50">{MODELE_JSON}</pre>
+          <summary className="cursor-pointer text-[13px] font-bold text-rose-600">Voir un modèle JSON</summary>
+          <pre className="mt-2 overflow-auto rounded-xl bg-wine-900 p-4 text-[13px] leading-relaxed text-blush-50">{MODELE_JSON}</pre>
         </details>
       </div>
 
@@ -198,25 +198,25 @@ export default function ReglesExpertSection() {
           <h3 className="mb-4 font-display text-lg font-medium text-wine-900">Ajouter un document de règles</h3>
           <div className="grid gap-4">
             <label className="block">
-              <span className="mb-1 block text-xs font-bold text-wine-700/70">Titre</span>
+              <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Titre</span>
               <input value={nouveau.titre} onChange={(e) => setNouveau((a) => ({ ...a, titre: e.target.value }))} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs font-bold text-wine-700/70">Source / référence</span>
+              <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Source / référence</span>
               <input value={nouveau.source} onChange={(e) => setNouveau((a) => ({ ...a, source: e.target.value }))} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" placeholder="Ex. : Protocole interne, OMS..." />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs font-bold text-wine-700/70">Fichier .json (optionnel)</span>
+              <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Fichier .json (optionnel)</span>
               <input
                 type="file"
                 accept=".json,application/json"
                 onChange={(e) => lireFichier(e.target.files?.[0], (contenu) => setNouveau((a) => ({ ...a, contenu })))}
-                className="block w-full text-sm text-wine-700 file:mr-3 file:rounded-full file:border-0 file:bg-blush-100 file:px-4 file:py-2 file:text-xs file:font-bold file:text-wine-700 hover:file:bg-blush-200"
+                className="block w-full text-sm text-wine-700 file:mr-3 file:rounded-full file:border-0 file:bg-blush-100 file:px-4 file:py-2 file:text-[13px] file:font-bold file:text-wine-700 hover:file:bg-blush-200"
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs font-bold text-wine-700/70">Contenu JSON</span>
-              <textarea value={nouveau.contenu} onChange={(e) => setNouveau((a) => ({ ...a, contenu: e.target.value }))} rows={12} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 font-mono text-xs text-wine-900 outline-none focus:border-rose-400" placeholder={MODELE_JSON} />
+              <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Contenu JSON</span>
+              <textarea value={nouveau.contenu} onChange={(e) => setNouveau((a) => ({ ...a, contenu: e.target.value }))} rows={12} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 font-mono text-[13px] text-wine-900 outline-none focus:border-rose-400" placeholder={MODELE_JSON} />
             </label>
           </div>
           <div className="mt-5 flex gap-3">
@@ -236,34 +236,34 @@ export default function ReglesExpertSection() {
               <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h3 className="font-display text-lg font-medium text-wine-900">{doc.titre}</h3>
-                  <p className="text-xs text-wine-700/50">
+                  <p className="text-[13px] text-wine-700/50">
                     {doc.source} · Version {doc.version} · {doc.nombreRegles} règle{doc.nombreRegles > 1 ? "s" : ""}
                     {doc.updatedAt && ` · Mis à jour le ${new Date(doc.updatedAt).toLocaleDateString("fr-FR")}`}
                   </p>
                 </div>
-                <span className={`rounded-full px-3 py-1 text-xs font-bold ${doc.actif ? "bg-emerald-50 text-emerald-700" : "bg-blush-100 text-wine-700/60"}`}>
+                <span className={`rounded-full px-3 py-1 text-[13px] font-bold ${doc.actif ? "bg-emerald-50 text-emerald-700" : "bg-blush-100 text-wine-700/60"}`}>
                   {doc.actif ? "Actif" : "Inactif"}
                 </span>
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-wine-700/70">Titre</span>
+                  <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Titre</span>
                   <input value={edition.titre ?? ""} onChange={(e) => setEditions((a) => ({ ...a, [doc.id]: { ...a[doc.id], titre: e.target.value } }))} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-wine-700/70">Source</span>
+                  <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Source</span>
                   <input value={edition.source ?? ""} onChange={(e) => setEditions((a) => ({ ...a, [doc.id]: { ...a[doc.id], source: e.target.value } }))} className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400" />
                 </label>
                 <label className="block lg:col-span-2">
-                  <span className="mb-1 block text-xs font-bold text-wine-700/70">Remplacer le contenu JSON (facultatif)</span>
+                  <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Remplacer le contenu JSON (facultatif)</span>
                   <input
                     type="file"
                     accept=".json,application/json"
                     onChange={(e) => lireFichier(e.target.files?.[0], (contenu) => setEditions((a) => ({ ...a, [doc.id]: { ...a[doc.id], contenu } })))}
-                    className="mb-2 block w-full text-sm text-wine-700 file:mr-3 file:rounded-full file:border-0 file:bg-blush-100 file:px-4 file:py-2 file:text-xs file:font-bold file:text-wine-700 hover:file:bg-blush-200"
+                    className="mb-2 block w-full text-sm text-wine-700 file:mr-3 file:rounded-full file:border-0 file:bg-blush-100 file:px-4 file:py-2 file:text-[13px] file:font-bold file:text-wine-700 hover:file:bg-blush-200"
                   />
-                  <textarea value={edition.contenu ?? ""} onChange={(e) => setEditions((a) => ({ ...a, [doc.id]: { ...a[doc.id], contenu: e.target.value } }))} rows={5} placeholder="Laissez vide pour conserver les règles actuelles, ou collez un nouveau JSON." className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 font-mono text-xs text-wine-900 outline-none focus:border-rose-400" />
+                  <textarea value={edition.contenu ?? ""} onChange={(e) => setEditions((a) => ({ ...a, [doc.id]: { ...a[doc.id], contenu: e.target.value } }))} rows={5} placeholder="Laissez vide pour conserver les règles actuelles, ou collez un nouveau JSON." className="w-full rounded-xl border border-blush-200 bg-white px-3 py-2 font-mono text-[13px] text-wine-900 outline-none focus:border-rose-400" />
                 </label>
               </div>
 

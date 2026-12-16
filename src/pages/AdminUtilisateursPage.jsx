@@ -91,7 +91,7 @@ export default function AdminUtilisateursPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[840px] text-left text-sm">
               <thead>
-                <tr className="border-b border-blush-100 text-xs font-semibold uppercase tracking-wide text-wine-700/50">
+                <tr className="border-b border-blush-100 text-[13px] font-semibold uppercase tracking-wide text-wine-700/50">
                   <th className="px-6 py-3">Utilisateur</th>
                   <th className="px-6 py-3">Rôle</th>
                   <th className="px-6 py-3">Validation</th>
@@ -107,18 +107,18 @@ export default function AdminUtilisateursPage() {
                       <p className="font-semibold text-wine-900">
                         {utilisateur.profil?.prenom} {utilisateur.profil?.nom}
                       </p>
-                      <p className="text-xs text-wine-700/50">{utilisateur.email}</p>
+                      <p className="text-[13px] text-wine-700/50">{utilisateur.email}</p>
                     </td>
                     <td className="px-6 py-4 text-wine-700/70">{utilisateur.role}</td>
                     <td className="px-6 py-4">
                       {utilisateur.statutValidation ? (
-                        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUTS[utilisateur.statutValidation] ?? "bg-blush-100 text-wine-700"}`}>
+                        <span className={`rounded-full px-2.5 py-1 text-[13px] font-semibold ${STATUTS[utilisateur.statutValidation] ?? "bg-blush-100 text-wine-700"}`}>
                           {utilisateur.statutValidation.replace("_", " ")}
                         </span>
                       ) : <span className="text-wine-700/40">—</span>}
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`text-xs font-semibold ${utilisateur.isActive ? "text-emerald-600" : "text-rose-500"}`}>
+                      <span className={`text-[13px] font-semibold ${utilisateur.isActive ? "text-emerald-600" : "text-rose-500"}`}>
                         {utilisateur.isActive ? "Actif" : "Inactif"}
                       </span>
                     </td>
@@ -130,7 +130,7 @@ export default function AdminUtilisateursPage() {
                         <button
                           onClick={() => agir(utilisateur, "actif")}
                           disabled={Boolean(enCours)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-blush-200 px-3 py-2 text-xs font-bold text-wine-700 transition hover:border-rose-400 hover:text-rose-500 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-blush-200 px-3 py-2 text-[13px] font-bold text-wine-700 transition hover:border-rose-400 hover:text-rose-500 disabled:opacity-50"
                         >
                           {utilisateur.isActive ? <ShieldOff size={14} /> : <ShieldCheck size={14} />}
                           {utilisateur.isActive ? "Désactiver" : "Activer"}
@@ -138,7 +138,7 @@ export default function AdminUtilisateursPage() {
                         <button
                           onClick={() => agir(utilisateur, "supprimer")}
                           disabled={Boolean(enCours)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 px-3 py-2 text-xs font-bold text-rose-500 transition hover:bg-rose-50 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 px-3 py-2 text-[13px] font-bold text-rose-500 transition hover:bg-rose-50 disabled:opacity-50"
                         >
                           <Trash2 size={14} /> Supprimer
                         </button>

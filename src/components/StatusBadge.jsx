@@ -8,7 +8,7 @@ const STATUTS = {
 export default function StatusBadge({ statut = "PLANIFIE" }) {
   const config = STATUTS[statut] ?? { label: String(statut).replaceAll("_", " "), className: "bg-blush-100 text-wine-700" };
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold ${config.className}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[13px] font-bold ${config.className}`}>
       {config.label}
     </span>
   );

@@ -53,7 +53,7 @@ export default function AdminJournalPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
               <thead>
-                <tr className="border-b border-blush-100 text-xs font-semibold uppercase tracking-wide text-wine-700/50">
+                <tr className="border-b border-blush-100 text-[13px] font-semibold uppercase tracking-wide text-wine-700/50">
                   <th className="px-6 py-3">Date</th>
                   <th className="px-6 py-3">Action</th>
                   <th className="px-6 py-3">Entité</th>
@@ -68,9 +68,9 @@ export default function AdminJournalPage() {
                     <td className="px-6 py-4 font-semibold text-wine-900">{entree.action}</td>
                     <td className="px-6 py-4 text-wine-700/70">
                       {entree.entite}
-                      {entree.entiteId && <span className="block text-xs text-wine-700/40">#{entree.entiteId}</span>}
+                      {entree.entiteId && <span className="block text-[13px] text-wine-700/40">#{entree.entiteId}</span>}
                     </td>
-                    <td className="max-w-md break-words px-6 py-4 text-xs text-wine-700/70">{formaterDetails(entree.details)}</td>
+                    <td className="max-w-md break-words px-6 py-4 text-[13px] text-wine-700/70">{formaterDetails(entree.details)}</td>
                     <td className="px-6 py-4 text-wine-700/70">{entree.userEmail ?? entree.utilisateurId ?? "—"}</td>
                   </tr>
                 ))}

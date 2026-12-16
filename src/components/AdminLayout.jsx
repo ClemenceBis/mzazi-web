@@ -71,7 +71,7 @@ export default function AdminLayout({ title, children }) {
           ))}
         </nav>
 
-        <div className="mb-3 flex items-center gap-2 rounded-xl bg-blush-50 px-3 py-2.5 text-xs font-semibold text-wine-700/55">
+        <div className="mb-3 flex items-center gap-2 rounded-xl bg-blush-50 px-3 py-2.5 text-[13px] font-semibold text-wine-700/55">
           <ShieldCheck size={15} className="text-emerald-600" />
           Accès privilégié
         </div>
@@ -97,7 +97,7 @@ export default function AdminLayout({ title, children }) {
             <h1 className="truncate font-display text-xl font-medium text-wine-900 sm:text-2xl">{title}</h1>
           </div>
           <div className="flex shrink-0 items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blush-100 text-xs font-extrabold text-rose-600">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blush-100 text-[13px] font-extrabold text-rose-600">
               {initiales(profil?.prenom, profil?.nom)}
             </div>
             <span className="hidden text-sm font-semibold text-wine-700 sm:inline">Administrateur</span>

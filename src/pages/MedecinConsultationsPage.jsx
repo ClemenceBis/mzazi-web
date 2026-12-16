@@ -36,12 +36,12 @@ function ListePatientes({ liaisons, niveaux, chargement, erreur, onSelectionner 
               const semaines = grossesse ? calculerSemainesGrossesse(grossesse.ddr) : null;
               return (
                 <div key={liaison.id} className="flex flex-wrap items-center justify-between gap-5 px-6 py-5">
-                  <div className="min-w-52"><p className="font-bold text-wine-900">{liaison.patiente.prenom} {liaison.patiente.nom}</p><p className="mt-1 text-xs text-wine-700/60">{liaison.patiente.user.email}</p></div>
+                  <div className="min-w-52"><p className="font-bold text-wine-900">{liaison.patiente.prenom} {liaison.patiente.nom}</p><p className="mt-1 text-[13px] text-wine-700/60">{liaison.patiente.user.email}</p></div>
                   <div className="flex items-center gap-2 text-sm text-wine-700"><CalendarDays size={17} className="text-rose-500" />{grossesse ? <span><strong>{semaines} SA</strong> · {calculerTrimestre(semaines)}</span> : <span>Aucune grossesse déclarée</span>}</div>
                   <div>
                     {grossesse && niveaux[liaison.patiente.id]
                       ? <AlertBadge niveau={niveaux[liaison.patiente.id]} />
-                      : <span className="text-xs text-wine-700/35">—</span>}
+                      : <span className="text-[13px] text-wine-700/35">—</span>}
                   </div>
                   <button
                     onClick={() => onSelectionner(liaison.patiente)}
@@ -110,9 +110,9 @@ function ConsultationsPatiente({ patiente, onRetour }) {
         </div>
         {grossesse && (
           <div className="rounded-xl bg-blush-50 px-4 py-3">
-            <p className="text-xs font-bold text-wine-700/50">Grossesse sélectionnée</p>
+            <p className="text-[13px] font-bold text-wine-700/50">Grossesse sélectionnée</p>
             <p className="mt-1 text-lg font-bold text-wine-900">{semaines} SA · {calculerTrimestre(semaines)}</p>
-            <p className="text-xs text-wine-700/55">DPA : {new Date(grossesse.dpa).toLocaleDateString("fr-FR")}</p>
+            <p className="text-[13px] text-wine-700/55">DPA : {new Date(grossesse.dpa).toLocaleDateString("fr-FR")}</p>
           </div>
         )}
       </Card>

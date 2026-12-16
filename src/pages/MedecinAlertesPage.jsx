@@ -80,7 +80,7 @@ export default function MedecinAlertesPage() {
         title="Alertes patientes"
         description="Signalements transmis par les patientes, classés par niveau de priorité par le système expert."
         actions={
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-wine-700/70">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[13px] font-bold text-wine-700/70">
             <BellRing size={15} className="text-rose-500" />
             {formaterNombre(alertes.filter((alerte) => !alerte.lue).length)} non lue(s)
           </span>
@@ -99,7 +99,7 @@ export default function MedecinAlertesPage() {
             key={label}
             type="button"
             onClick={() => setNonLuesSeulement(valeur)}
-            className={`rounded-full px-4 py-2 text-xs font-extrabold transition ${
+            className={`rounded-full px-4 py-2 text-[13px] font-extrabold transition ${
               nonLuesSeulement === valeur ? "bg-rose-500 text-white" : "text-wine-700/60 hover:text-rose-500"
             }`}
           >
@@ -132,9 +132,9 @@ export default function MedecinAlertesPage() {
                   <p className="font-bold text-wine-900">{alerte.prenom} {alerte.nom}</p>
                   <AlertBadge niveau={alerte.niveauAlerte} />
                 </div>
-                <p className="mt-1 text-xs text-wine-700/50">{formaterDate(alerte.dateSignalement)}</p>
+                <p className="mt-1 text-[13px] text-wine-700/50">{formaterDate(alerte.dateSignalement)}</p>
                 <p className="mt-2 line-clamp-2 text-sm text-wine-700/70">{alerte.detailAlerte || "Aucun détail transmis."}</p>
-                <div className="mt-2 flex items-center gap-2 text-xs font-semibold">
+                <div className="mt-2 flex items-center gap-2 text-[13px] font-semibold">
                   <span className={alerte.lue ? "text-wine-700/40" : "text-rose-500"}>
                     {alerte.lue ? "Lue" : "Non lue"}
                   </span>
@@ -167,7 +167,7 @@ export default function MedecinAlertesPage() {
               </Link>
 
               <div className="mt-6">
-                <h3 className="text-xs font-bold uppercase tracking-wide text-wine-700/50">Symptômes déclarés</h3>
+                <h3 className="text-[13px] font-bold uppercase tracking-wide text-wine-700/50">Symptômes déclarés</h3>
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                   {Object.entries(SYMPTOMES).map(([cle, label]) => (
                     <li
@@ -184,7 +184,7 @@ export default function MedecinAlertesPage() {
               </div>
 
               <div className="mt-6">
-                <h3 className="text-xs font-bold uppercase tracking-wide text-wine-700/50">Explication du système expert</h3>
+                <h3 className="text-[13px] font-bold uppercase tracking-wide text-wine-700/50">Explication du système expert</h3>
                 <p className="mt-2 rounded-xl bg-blush-50 p-4 text-sm leading-relaxed text-wine-700">
                   {selectionnee.detailAlerte || "Aucune explication détaillée n'a été transmise."}
                 </p>

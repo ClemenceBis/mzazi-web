@@ -97,7 +97,7 @@ export default function ReferentielsApplicatifsSection() {
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 className="font-display text-lg font-medium text-wine-900">{referentiel.libelle}</h3>
-                  <p className="text-xs text-wine-700/50">
+                  <p className="text-[13px] text-wine-700/50">
                     Clé : {referentiel.cle} · Version {referentiel.version ?? "—"}
                     {referentiel.updatedAt && ` · Mis à jour le ${new Date(referentiel.updatedAt).toLocaleDateString("fr-FR")}`}
                   </p>
@@ -115,7 +115,7 @@ export default function ReferentielsApplicatifsSection() {
 
               <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-wine-700/70">Libellé</span>
+                  <span className="mb-1 block text-[13px] font-bold text-wine-700/70">Libellé</span>
                   <input
                     value={edition.libelle}
                     onChange={(e) => maj(referentiel.cle, "libelle", e.target.value)}
@@ -123,7 +123,7 @@ export default function ReferentielsApplicatifsSection() {
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-wine-700/70">
+                  <span className="mb-1 block text-[13px] font-bold text-wine-700/70">
                     Contenu {estSymptomes && "(JSON)"}
                   </span>
                   <textarea
@@ -131,7 +131,7 @@ export default function ReferentielsApplicatifsSection() {
                     onChange={(e) => maj(referentiel.cle, "contenu", e.target.value)}
                     rows={estSymptomes ? 12 : 6}
                     className={`w-full rounded-xl border border-blush-200 bg-white px-3 py-2 text-sm text-wine-900 outline-none focus:border-rose-400 ${
-                      estSymptomes ? "font-mono text-xs" : ""
+                      estSymptomes ? "font-mono text-[13px]" : ""
                     }`}
                   />
                 </label>
